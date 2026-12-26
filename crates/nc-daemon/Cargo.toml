@@ -1,0 +1,20 @@
+[package]
+name = "nc-daemon"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "nitro-controld"
+path = "src/main.rs"
+
+[dependencies]
+evdev = "0.13.2"
+futures-lite = "2.7.0"
+nc-core = { path = "../nc-core" }
+nc-hw = { path = "../nc-hw" }
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.55.0", features = ["rt", "macros", "time", "signal", "sync"] }
+zbus = { version = "6.8.0", features = ["tokio"] }

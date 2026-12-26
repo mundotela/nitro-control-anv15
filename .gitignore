@@ -1,0 +1,17 @@
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sistema e editores
+.DS_Store
+.idea/
+.vscode/
+*.log

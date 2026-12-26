@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Nitro Control
+Name[pt_BR]=Nitro Control
+Comment=Ventoinhas, bateria e energia do Acer Nitro V15
+Comment[pt_BR]=Ventoinhas, bateria e energia do Acer Nitro V15
+Exec=nitro-control
+Icon=nitro-control
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=fan;bateria;ventoinha;nitro;acer;
+StartupNotify=true

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Nitro Control</vendor>
+  <vendor_url>https://github.com/mundotela/nitro-control-anv15</vendor_url>
+
+  <!-- Reservada para os métodos de escrita da M3 em diante.
+       Quem pode escrever: só o usuário na sessão ativa do notebook. -->
+  <action id="org.nitrocontrol.control">
+    <description>Controlar ventoinhas e recursos do notebook</description>
+    <message>É preciso estar na sessão ativa do notebook para controlar o hardware.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

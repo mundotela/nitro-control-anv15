@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nitro Control (bandeja)
+Comment=Bandeja do Nitro Control
+Comment[pt_BR]=Bandeja do Nitro Control
+Exec=nitro-control-agent
+Icon=nitro-control
+Terminal=false
+X-GNOME-Autostart-enabled=true

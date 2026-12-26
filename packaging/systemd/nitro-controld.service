@@ -1,0 +1,24 @@
+[Unit]
+Description=Nitro Control
+# After com os serviços que também tocam no driver: sem ordem
+# definida, o DAMX poderia subir enquanto o nosso 0,0 está saindo.
+After=linuwu_sense.service systemd-modules-load.service damx-daemon.service nitro-key-detection.service
+Conflicts=damx-daemon.service nitro-key-detection.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+ExecStart=/usr/libexec/nitro-control/nitro-controld
+ExecStopPost=/usr/libexec/nitro-control/nitro-controld --restore-auto
+Restart=on-failure
+RestartSec=2
+WatchdogSec=10
+StateDirectory=nitro-control
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
