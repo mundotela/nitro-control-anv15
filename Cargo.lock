@@ -1957,7 +1957,7 @@ dependencies = [
 
 [[package]]
 name = "nc-agent"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "futures-lite",
  "ksni",
@@ -1969,7 +1969,7 @@ dependencies = [
 
 [[package]]
 name = "nc-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "toml",
@@ -1978,7 +1978,7 @@ dependencies = [
 
 [[package]]
 name = "nc-daemon"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "evdev",
  "futures-lite",
@@ -1991,7 +1991,7 @@ dependencies = [
 
 [[package]]
 name = "nc-gui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "eframe",
  "egui",
@@ -2007,7 +2007,7 @@ dependencies = [
 
 [[package]]
 name = "nc-hw"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "nc-core",
 ]

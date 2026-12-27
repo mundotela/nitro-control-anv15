@@ -1,0 +1,63 @@
+#!/bin/sh
+# Depois de copiar os arquivos: liga o serviço e avisa o que faltar.
+set -e
+
+SVC=nitro-controld.service
+SEM_SYSTEMD=0
+[ -d /run/systemd/system ] || SEM_SYSTEMD=1
+
+damx_ligado() {
+    [ "$SEM_SYSTEMD" -eq 0 ] || return 1
+    systemctl is-active --quiet damx-daemon.service || systemctl is-enabled --quiet damx-daemon.service 2>/dev/null
+}
+
+case "$1" in
+    configure|abort-upgrade|abort-remove|abort-deconfigure)
+        # O serviço para o DAMX ao iniciar (Conflicts). Um pacote não
+        # deve desligar outro programa sem pedir: avisa e não liga.
+        if damx_ligado && ! systemctl is-enabled --quiet "$SVC" 2>/dev/null; then
+            cat <<'FIM'
+
+nitro-control: o DAMX está ligado, e os dois não podem controlar as
+ventoinhas ao mesmo tempo. O serviço do Nitro Control ficou desligado.
+Para trocar, ponha as ventoinhas em automático no DAMX e rode:
+  sudo systemctl disable --now damx-daemon.service
+  sudo systemctl enable --now nitro-controld.service
+Não use o desinstalador do DAMX: ele remove também o driver.
+
+FIM
+        else
+            # Sem mexer na escolha de quem desligou o serviço.
+            deb-systemd-helper unmask "$SVC" >/dev/null || true
+            if deb-systemd-helper --quiet was-enabled "$SVC"; then
+                deb-systemd-helper enable "$SVC" >/dev/null || true
+            else
+                deb-systemd-helper update-state "$SVC" >/dev/null || true
+            fi
+            if [ "$SEM_SYSTEMD" -eq 0 ]; then
+                systemctl daemon-reload || true
+                # A regra do D-Bus precisa valer antes de o serviço pedir o nome.
+                systemctl reload dbus.service || true
+                deb-systemd-invoke start "$SVC" >/dev/null ||
+                    echo "nitro-control: o serviço não iniciou. Veja: journalctl -u nitro-controld -n 30" >&2
+            fi
+        fi
+
+        if [ "$1" = configure ]; then
+            rm -rf /var/backups/nitro-control-antes-do-deb
+            if [ "$SEM_SYSTEMD" -eq 0 ] && [ ! -d /sys/module/linuwu_sense ]; then
+                cat <<'FIM'
+
+nitro-control: o driver linuwu_sense não está carregado. Sem ele, o app
+só mostra leituras e não controla nada. Como instalar o driver:
+  /usr/share/doc/nitro-control/DRIVER.md
+  https://github.com/mundotela/nitro-control-anv15/blob/main/docs/DRIVER.md
+
+FIM
+            fi
+            if [ -n "${2:-}" ]; then
+                echo "nitro-control: atualizado. Feche a janela e entre de novo na sessão para a bandeja também passar à versão nova."
+            fi
+        fi
+        ;;
+esac

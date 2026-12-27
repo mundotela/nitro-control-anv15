@@ -44,6 +44,13 @@ if [ -z "$DESTINO" ] && [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+# Os dois jeitos usam os mesmos lugares: com o .deb, quem cuida é o apt.
+if [ -z "$DESTINO" ] && dpkg-query -W -f='${db:Status-Status}' nitro-control 2>/dev/null | grep -qx installed; then
+    echo "O Nitro Control já está instalado pelo pacote .deb. Para usar este" >&2
+    echo "script, remova o pacote antes: sudo apt remove nitro-control" >&2
+    exit 1
+fi
+
 # Tabela arquivo → lugar. %P% é a raiz do destino ("" ou $DESTINO).
 alvos() {
     cat <<EOF

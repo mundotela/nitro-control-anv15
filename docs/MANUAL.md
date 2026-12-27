@@ -21,16 +21,28 @@ sudo systemctl disable --now damx-daemon.service
 
 ## Instalar
 
-Compile os três programas e rode o instalador:
+Baixe o `.deb` da [versão mais recente](https://github.com/mundotela/nitro-control-anv15/releases/latest) e, na pasta em que ele foi salvo:
+
+```bash
+sudo apt install ./nitro-control_*_amd64.deb
+```
+
+O pacote instala o serviço (`nitro-controld`), a janela (`nitro-control`) e a bandeja (`nitro-control-agent`), e inicia o serviço. O driver não vem junto. Se o DAMX estiver ligado, o pacote não o desliga: ele mostra os comandos para trocar.
+
+**Atualizar** é instalar o `.deb` novo do mesmo jeito. Os presets e as opções continuam. Depois, feche e abra a janela, e desligue e ligue «Mostrar na bandeja», em Sistema, para a bandeja também passar à versão nova. Sair da sessão e entrar de novo tem o mesmo efeito.
+
+**Se você instalou antes pelo `instalar.sh`**, instale o `.deb` por cima, sem desinstalar: ele assume o lugar e mantém presets e opções.
+
+### Pelo código, sem o pacote
 
 ```bash
 cargo build --release --workspace
 sudo ./packaging/instalar.sh
 ```
 
-O script instala o serviço (`nitro-controld`), a janela (`nitro-control`), a bandeja (`nitro-control-agent`), o atalho do menu, o ícone e as regras de D-Bus e polkit, e inicia o serviço. Se já houver uma versão instalada, ele guarda uma cópia em `/var/backups/nitro-control-<data>` antes de trocar. Se algo falhar no meio, devolve os arquivos anteriores.
+Se o `.deb` já estiver instalado, o script se recusa: use um jeito só. Ele instala o serviço (`nitro-controld`), a janela (`nitro-control`), a bandeja (`nitro-control-agent`), o atalho do menu, o ícone e as regras de D-Bus e polkit, e inicia o serviço. Se já houver uma versão instalada, ele guarda uma cópia em `/var/backups/nitro-control-<data>` antes de trocar. Se algo falhar no meio, devolve os arquivos anteriores.
 
-**Atualizar** é compilar de novo e repetir o mesmo comando. Depois, feche e abra a janela, e desligue e ligue «Mostrar na bandeja», em Sistema, para a bandeja também passar à versão nova. Sair da sessão e entrar de novo tem o mesmo efeito.
+Para atualizar, compile de novo e repita o mesmo comando.
 
 Para testar sem instalar de verdade, em uma pasta comum: `./packaging/instalar.sh --destino /tmp/nitro-teste`.
 
@@ -134,6 +146,15 @@ Aconteceu duas vezes no notebook de teste, sempre depois de ele ter suspendido d
 Aperte Fn+F11 — o brilho alterna entre desligado e dois níveis e não aparece no app (o driver não expõe arquivo para ele).
 
 ## Desinstalar
+
+```bash
+sudo apt remove nitro-control   # guarda presets e opções
+sudo apt purge nitro-control    # apaga também presets e opções
+```
+
+A remoção para o serviço, que devolve as ventoinhas ao automático, e confere o `0,0`. Se não for `0,0`, ela para sem apagar nada. O driver e o DAMX nunca são tocados.
+
+Se você instalou pelo código, sem o pacote:
 
 ```bash
 sudo ./packaging/desinstalar.sh

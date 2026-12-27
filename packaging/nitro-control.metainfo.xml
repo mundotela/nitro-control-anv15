@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mundotela.nitro_control</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Nitro Control</name>
+  <developer id="br.com.mundotela">
+    <name>MundoTela Tecnologia</name>
+  </developer>
+  <summary>Ventoinhas, bateria e energia do Acer Nitro V15</summary>
+  <description>
+    <p>Controle de ventoinhas, bateria e energia para o Acer Nitro V15 (ANV15-51), com curvas por temperatura, presets e ícone na bandeja.</p>
+    <p>Projeto não oficial, sem ligação com a Acer. Precisa do driver Div-Linuwu-Sense, instalado à parte: sem ele, o app só mostra leituras.</p>
+  </description>
+  <launchable type="desktop-id">nitro-control.desktop</launchable>
+  <url type="homepage">https://labs.mundotela.com.br/nitrocontrol/</url>
+  <url type="bugtracker">https://github.com/mundotela/nitro-control-anv15/issues</url>
+  <url type="vcs-browser">https://github.com/mundotela/nitro-control-anv15</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.1" date="2026-12-26"/>
+  </releases>
+</component>

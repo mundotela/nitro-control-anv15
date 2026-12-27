@@ -1,0 +1,29 @@
+#!/bin/sh
+# Antes de remover ou atualizar: para o serviço, que devolve as
+# ventoinhas ao automático, e confere. Se não voltarem, não segue: os
+# programas que sabem desfazer isso continuam no lugar.
+set -e
+
+SVC=nitro-controld.service
+BIN=/usr/libexec/nitro-control/nitro-controld
+FAN_SPEED=/sys/module/linuwu_sense/drivers/platform:acer-wmi/acer-wmi/nitro_sense/fan_speed
+
+case "$1" in
+    remove|upgrade|deconfigure|failed-upgrade)
+        if [ -d /run/systemd/system ]; then
+            systemctl stop "$SVC" || true
+            # Com o DAMX no comando, o valor é dele: não conferir nem tocar.
+            if [ -r "$FAN_SPEED" ] && ! systemctl is-active --quiet damx-daemon.service; then
+                if [ "$(cat "$FAN_SPEED")" != "0,0" ]; then
+                    "$BIN" --restore-auto || true
+                fi
+                v="$(cat "$FAN_SPEED")"
+                if [ "$v" != "0,0" ]; then
+                    echo "nitro-control: as ventoinhas NÃO voltaram ao automático (fan_speed em $v)." >&2
+                    echo "nitro-control: parei antes de tirar qualquer arquivo. Reinicie o notebook e tente de novo." >&2
+                    exit 1
+                fi
+            fi
+        fi
+        ;;
+esac

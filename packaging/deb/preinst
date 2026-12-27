@@ -1,0 +1,45 @@
+#!/bin/sh
+# Antes de copiar os arquivos. Só interessa a quem já tinha o app pelo
+# packaging/instalar.sh: aquela instalação deixa arquivos em /etc que
+# valeriam no lugar dos do pacote. Eles saem daqui e, se o pacote não
+# entrar, o postrm (abort-install, abort-upgrade) os devolve.
+# Presets e opções, em /var/lib/nitro-control, não são tocados.
+set -e
+
+GUARDA=/var/backups/nitro-control-antes-do-deb
+UNIDADE=/etc/systemd/system/nitro-controld.service
+DBUS=/etc/dbus-1/system.d/org.nitrocontrol.Daemon1.conf
+BANDEJA=/etc/xdg/autostart/nitro-control-agent.desktop
+FAN_SPEED=/sys/module/linuwu_sense/drivers/platform:acer-wmi/acer-wmi/nitro_sense/fan_speed
+
+guardar() {
+    [ -f "$1" ] || return 0
+    mkdir -p "$GUARDA$(dirname "$1")"
+    mv -f "$1" "$GUARDA$1"
+}
+
+case "$1" in
+    install|upgrade)
+        if [ -f "$UNIDADE" ] && grep -q '^ExecStart=/usr/libexec/nitro-control/nitro-controld' "$UNIDADE"; then
+            echo "nitro-control: achei a instalação feita pelo instalar.sh; o pacote assume o lugar dela."
+            echo "nitro-control: seus presets e opções continuam."
+            if [ -d /run/systemd/system ]; then
+                ativo=0
+                systemctl is-active --quiet nitro-controld.service && ativo=1
+                systemctl stop nitro-controld.service
+                # Parar já devolve o automático; aqui é só a conferência.
+                if [ "$ativo" -eq 1 ] && [ -r "$FAN_SPEED" ] && [ "$(cat "$FAN_SPEED")" != "0,0" ]; then
+                    echo "nitro-control: as ventoinhas não voltaram ao automático; não troquei nada." >&2
+                    systemctl start nitro-controld.service || true
+                    exit 1
+                fi
+                systemctl disable --quiet nitro-controld.service || true
+            fi
+            guardar "$UNIDADE"
+            guardar "$DBUS"
+            # Com versão anterior do pacote, este arquivo já é do pacote.
+            [ -n "${2:-}" ] || guardar "$BANDEJA"
+            rm -f /etc/systemd/system/multi-user.target.wants/nitro-controld.service
+        fi
+        ;;
+esac

@@ -45,19 +45,30 @@ Outros modelos **não foram testados**. O app não confere o modelo: se o driver
    sudo systemctl disable --now damx-daemon.service
    ```
 
-3. Instale o compilador C (`sudo apt install build-essential`) e o Rust pelo [rustup](https://rustup.rs). A versão certa do Rust é baixada sozinha.
-4. Baixe, compile e instale:
+3. Baixe o arquivo `.deb` da [versão mais recente](https://github.com/mundotela/nitro-control-anv15/releases/latest) e instale, na pasta em que ele foi salvo:
 
    ```bash
-   git clone https://github.com/mundotela/nitro-control-anv15.git
-   cd nitro-control-anv15
-   cargo build --release --workspace
-   sudo ./packaging/instalar.sh
+   sudo apt install ./nitro-control_*_amd64.deb
    ```
 
-5. Abra o **Nitro Control** pelo menu de aplicativos.
+   O pacote é para Pop!_OS e Ubuntu 24.04 ou mais novos, em computadores de 64 bits (amd64).
 
-Para remover: `sudo ./packaging/desinstalar.sh`. O resto está no [manual](docs/MANUAL.md).
+4. Abra o **Nitro Control** pelo menu de aplicativos.
+
+**Atualizar** é instalar o `.deb` novo do mesmo jeito. Para remover: `sudo apt remove nitro-control`, que guarda seus presets, ou `sudo apt purge nitro-control`, que apaga tudo. O resto está no [manual](docs/MANUAL.md).
+
+### Compilar
+
+Precisa do compilador C (`sudo apt install build-essential`) e do Rust pelo [rustup](https://rustup.rs). A versão certa do Rust é baixada sozinha.
+
+```bash
+git clone https://github.com/mundotela/nitro-control-anv15.git
+cd nitro-control-anv15
+./packaging/deb/montar.sh
+sudo apt install ./target/deb/nitro-control_*_amd64.deb
+```
+
+Em sistemas que não usam `.deb`, há um instalador: `cargo build --release --workspace` e depois `sudo ./packaging/instalar.sh`. Isso não foi testado fora do Pop!_OS.
 
 ## Riscos
 
@@ -91,6 +102,7 @@ Para desenvolver, os testes usam hardware falso e não tocam no notebook:
 ```bash
 cargo test --workspace
 ./packaging/testar.sh
+./packaging/deb/testar.sh   # o .deb, dentro do Docker
 ```
 
 ## Licença e créditos
@@ -111,7 +123,7 @@ Acer e Nitro são marcas de seus donos e aparecem aqui só para identificar o no
 
 - It **requires** the [Div-Linuwu-Sense](https://github.com/PXDiv/Div-Linuwu-Sense) kernel driver, which is a separate project.
 - It has been tested on **one ANV15-51** running Pop!_OS 24.04 (COSMIC). Other models are untested, and the app does not check the model.
-- Build with `cargo build --release --workspace`, then install with `sudo ./packaging/instalar.sh`. Remove with `sudo ./packaging/desinstalar.sh`.
+- Install the `.deb` from the [latest release](https://github.com/mundotela/nitro-control-anv15/releases/latest) with `sudo apt install ./nitro-control_*_amd64.deb` (Pop!_OS or Ubuntu 24.04 and newer). Remove with `sudo apt remove nitro-control`.
 - It controls your laptop's cooling. **Use at your own risk, without warranty.** To return the fans to automatic: `sudo systemctl stop nitro-controld`.
 
 Not affiliated with Acer. Copyright (C) 2026 MundoTela Tecnologia. Licensed under GPL-3.0-or-later.

@@ -466,7 +466,10 @@ fn preset_chip(ui: &mut Ui, preset: &str) {
 }
 
 fn banners(ui: &mut Ui, st: &UiState, now: std::time::Instant, retry_tx: &Sender<()>) {
+    // Sem driver, toda gravação falha e o aviso certo é o do driver, logo
+    // abaixo: mandar desligar o notebook assustaria à toa.
     if st.service_up(now)
+        && st.status.as_ref().is_none_or(|s| s.driver_present)
         && st
             .tele
             .as_ref()
@@ -495,13 +498,11 @@ fn banners(ui: &mut Ui, st: &UiState, now: std::time::Instant, retry_tx: &Sender
     if let Some(s) = &st.status
         && !s.driver_present
     {
-        let msg = if s.driver_note.is_empty() {
-            "Driver não encontrado. Isso pode acontecer após atualizar o kernel. Veja o MANUAL."
-                .to_string()
-        } else {
-            format!("Driver não encontrado: {}. Veja o MANUAL.", s.driver_note)
-        };
-        banner(ui, &msg, None);
+        banner(
+            ui,
+            "Driver linuwu_sense não encontrado. Sem ele, o app só mostra leituras. Para instalar, siga docs/DRIVER.md em github.com/mundotela/nitro-control-anv15. Se já funcionava, ele pode ter sumido ao atualizar o kernel: veja o MANUAL.",
+            None,
+        );
         ui.add_space(8.0);
     }
     if st.service_up(now)

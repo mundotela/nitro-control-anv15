@@ -1,0 +1,42 @@
+#!/bin/sh
+# Depois de remover. "remove" guarda presets e opções; "purge" apaga.
+# Nunca toca no driver, no DKMS nem no DAMX.
+set -e
+
+SVC=nitro-controld.service
+GUARDA=/var/backups/nitro-control-antes-do-deb
+
+recarregar() {
+    [ -d /run/systemd/system ] || return 0
+    systemctl daemon-reload || true
+    systemctl reload dbus.service || true
+}
+
+case "$1" in
+    remove)
+        if command -v deb-systemd-helper >/dev/null; then
+            deb-systemd-helper purge "$SVC" >/dev/null || true
+        fi
+        recarregar
+        ;;
+    purge)
+        if command -v deb-systemd-helper >/dev/null; then
+            deb-systemd-helper purge "$SVC" >/dev/null || true
+            deb-systemd-helper unmask "$SVC" >/dev/null || true
+        fi
+        rm -rf /var/lib/nitro-control
+        recarregar
+        ;;
+    abort-install|abort-upgrade)
+        # O pacote não entrou: devolve a instalação do instalar.sh.
+        if [ -d "$GUARDA" ]; then
+            cp -a "$GUARDA/etc/." /etc/
+            rm -rf "$GUARDA"
+            recarregar
+            if [ -d /run/systemd/system ]; then
+                systemctl enable --quiet --now "$SVC" || true
+            fi
+            echo "nitro-control: o pacote não foi instalado; a versão anterior está de volta." >&2
+        fi
+        ;;
+esac

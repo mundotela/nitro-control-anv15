@@ -44,6 +44,13 @@ if [ -z "$DESTINO" ] && [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+# Os dois jeitos usam os mesmos lugares: com o .deb, quem cuida é o apt.
+if [ -z "$DESTINO" ] && dpkg-query -W -f='${db:Status-Status}' nitro-control 2>/dev/null | grep -qx installed; then
+    echo "O Nitro Control foi instalado pelo pacote .deb. Remova assim:" >&2
+    echo "  sudo apt remove nitro-control" >&2
+    exit 1
+fi
+
 # 1) Para o serviço e confere o 0,0 — sem ele, não apaga nada.
 if [ -e "${DESTINO}/etc/systemd/system/nitro-controld.service" ]; then
     "$SYSTEMCTL" stop nitro-controld.service
