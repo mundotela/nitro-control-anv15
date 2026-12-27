@@ -4,7 +4,7 @@ Controle de ventoinhas, bateria e energia para o **Acer Nitro V15 (ANV15-51)** n
 
 *[English summary below](#english)*
 
-![Visão geral: temperaturas, rotação das ventoinhas, presets e uso do notebook](docs/imagens/visao-geral.png)
+![Tela Placa de vídeo: uso, memória, temperatura, potência e histórico](docs/imagens/placa-de-video.png)
 
 > **Projeto pessoal e não oficial.** Não tem ligação com a Acer. Foi testado em **um único notebook**, um ANV15-51 com Pop!_OS. Ele controla a refrigeração da sua máquina: leia [Riscos](#riscos) antes de instalar.
 
@@ -18,11 +18,11 @@ Controle de ventoinhas, bateria e energia para o **Acer Nitro V15 (ANV15-51)** n
 - **Leituras** de processador, placa de vídeo, memória e disco.
 - **Bandeja e tecla Nitro:** troque de preset sem abrir a janela e abra o app pela tecla.
 
-| Ventoinhas | Bateria |
-|---|---|
-| ![Curvas das ventoinhas da CPU e da GPU](docs/imagens/ventoinhas.png) | ![Limite de carga em 80% e saúde da bateria](docs/imagens/bateria.png) |
+| Visão geral | Ventoinhas | Bateria |
+|---|---|---|
+| ![Medidores de temperatura e de rotação das ventoinhas e os cinco presets](docs/imagens/visao-geral.png) | ![Curvas das ventoinhas da CPU e da GPU](docs/imagens/ventoinhas.png) | ![Limite de carga em 80% e saúde da bateria](docs/imagens/bateria.png) |
 
-As imagens mostram o app com leituras simuladas.
+As telas Visão geral e Placa de vídeo são do app em uso. As outras mostram leituras simuladas.
 
 ## O que precisa ter
 
